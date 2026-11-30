@@ -111,6 +111,7 @@ console.log(e, c.children.length);
 // Predecir -> Imprime 3 y 0 1
 // Resultado -> Imprime 3 y 0 1
 
+
 {
   // TODO: const ul = document.getElementById("lista");
   // TODO: imprime ul.childNodes.length, ul.children.length y ul.firstChild.nodeType
@@ -129,10 +130,113 @@ console.log(e, c.children.length);
 
 // 4. Predice antes de ejecutar (casos A a D de la diapositiva).
 {
+const lista = document.getElementById("lista");
+const li = document.createElement("li");
+li.textContent = "Cuatro";
+li.classList.add("nuevo");
+lista.append("nuevo");
+console.log(lista.lastElementChild.outerHTML);
+// -> <li class="nuevo">Cuatro</li>
+lista.children[1].remove(); // quita "Dos"
+console.log(lista.children.length);
+// -> 3
+
+const frag = document.createDocumentFragment();
+["a", "b", "c"].forEach((texto) => {
+  const li = document.createElement("li");
+  li.textContent = texto;
+  frag.append(li);
+})
+document.getElementById("lista").append(frag);
+console.log(document.querySelectorAll("#lista li").length);
+// -> 6
+
+// llenarLista(lista, textos)
+
+
+// tablaDeNotas(alunos)
+
+ 
   // TODO: pega aquí un caso, predice la salida y compárala con la consola.
 }
 
 // 5. Taller: tres funciones que construyen.
+
+//crearItem(texto, clase = "")
+
+
+function crearItem(texto, clase){
+
+  const li = document.createElement("li");
+  li.textContent = texto;
+
+  if(clase){    
+  }
+
+  return li
+}
+
+document.getElementById("lista").append(crearItem("Victoriño"));
+
+// LLenar Lista
+
+console.log(ul.children.length, ["a", "b"])
+// -> 2
+
+//Tabla de notas
+
+function tablaDeNotas(alumnos) {
+  const t = document.createElement("table");
+  t.insertRow().innerHTML = "<th>Nombre</th><th>Calif</th>";
+  alumnos.forEach(({ nombre, calif }) => {
+    const f = t.insertRow();
+    f.insertCell().textContent = nombre;
+    f.insertCell().textContent = calif;
+    if (calif < 6) f.className = "reprueba";
+  });
+  return t;
+}
+
+console.log("script cargado");
+
+const miTabla = tablaDeNotas([
+  { nombre: "Ana", calif: 9 },
+  { nombre: "Beto", calif: 5 },
+]);
+
+console.log(miTabla);
+document.body.appendChild(miTabla);
+
+console.log(miTabla.rows.length)
+//3
+console.log(miTabla.rows[2].className)
+//reprueba
+
+
+
+const b = document.getElementById("enlace");
+console.log(a.getAttribute("href"));
+// -> htpps://example.com
+b.setAttribute("target", "_blank");
+console.log(b.hasAttribute("target"));
+//true
+b.removeAttribute("target")
+console.log(b.hasAttribute("target"));
+// false
+console.log(b.id, b.href);
+// -> enlace https: //example.com/
+
+const campo = document.getElementById("nombre");
+campo.value = "Beto";
+console.log(campo.value, campo.getAttribute("value"));
+// -> Beto Ana
+const chk = document.getElementById("acepto");
+chk.checked = true;
+console.log(chk.checked, chk.hasAttribute("checked"));
+// true false
+
+
+
 //    crearItem(texto, clase = "")   -> devuelve un <li> (no lo inserta)
 //    llenarLista(lista, textos)     -> agrega un <li> por texto con un fragmento y devuelve cuántos agregó
 //    tablaDeNotas(alumnos)          -> devuelve una <table>; la fila con calif < 6 lleva la clase "reprueba"
