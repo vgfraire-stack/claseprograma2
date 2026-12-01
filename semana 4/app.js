@@ -259,13 +259,119 @@ console.log(chk.checked, chk.hasAttribute("checked"));
 
 // 6. Predice antes de ejecutar (casos A a D de la diapositiva).
 {
+
+/*const caja = document.getElementById("caja");
+caja.style.backgroundColor = "Tomato";
+console.log(caja.getAttribute("style"));
+// background-color: Tomato;
+caja.dataset.usuarioId = 42;
+console.log(caja.getAttribute("data-usuario-id"));
+// 42
+console.log(typeof caja.dataset.usuarioId);
+//string
+caja.hidden = true ; //oculta el elemento*/
+
+//QUE IMPRIME?
+//A
+const campo = document.getElementById("nombre");
+campo.value = "Beto";
+console.log(campo.value, campo.getAttribute("value"));
+//prediccion: imprime beto 
+//ejecucion: Imprime beto Ana 
+
+//B
+const chk = document.getElementById("acepto");
+chk.checked = true;
+console.log(chk.checked, chk.hasAttribute("checked"));
+//prediccion: imprime true 
+//ejecucion: imprime True False
+//C
+/*const caja =
+document.getElementById("caja");
+caja.classList.add("a" , "b");
+caja.classList.remove("Tarjeta");
+console.log(caja.className);
+//prediccion: imprime tarjeta y luego la letra a o b
+//ejecucion: Imprime a y b*/
+//D
+const caja = document.getElementById("caja");
+console.log(caja.classList.toggle("caja"));
+caja.classList.toggle("caja");
+//prediccion: imprime caja y luego X 
+//ejecucion: Imprime Regresa True y False
+
   // TODO: value contra getAttribute("value"), checked contra hasAttribute("checked"), toggle...
 }
 
 // 7. Taller: tres funciones que cambian la página.
 //    alternarTema()                   -> alterna la clase "oscuro" en body y devuelve si quedó puesta
-//    mostrarOcultar(id)               -> alterna hidden del elemento; devuelve si quedó visible, o null si no existe
+function alternarTema(){
+const body = document.body;
+body.classList.toggle("oscuro")
+return body.classList.contains("oscuro")
+}
+
+console.log(alternarTema())
+
+//    mostrarOcultar(id)    //           -> alterna hidden del elemento; devuelve si quedó visible, o null si no existe
+function mostrarOcultar(id){
+  const caja = document.getElementById(id);
+
+  if(document.getElementById(id) === null){
+     return null
+  }
+
+  caja.classList.toggle("caja");
+
+  return caja.classList.contains("caja")
+}
+
+console.log(mostrarOcultar("caja"));
+// -> false
+console.log(mostrarOcultar("caja"));
+// -> true
+console.log(mostrarOcultar("nada"))
+// -> null
+
 //    dato(id, clave, valor = "n/d")   -> guarda valor en data-clave y devuelve lo guardado (siempre texto)
+
+function dato(id, clave, valor =""){
+let elemento = document.getElementById(id);
+elemento.dataset[clave] = valor;
+return elemento.dataset[clave];
+}
+console.log(dato("caja", "usuarioId", 42));
+// -> "42"
+console.log(dato("caja", "rol"));
+// -> "n/d"
+
+const btn = document.getElementById("btn");
+const salida = document.getElementById("salida");
+let clics = 0;
+btn.addEventListener("click", () => {
+ clics++;
+ salida.textContent = `Clics: ${clics}`;
+});
+btn.click(); //simula un clic
+btn.click();
+console.log(salida.textContent);
+// -> Clics:2
+
+
+/*
+//Mal: ejecuta saludar() ya
+btn.addEventListener("click", saludar());
+// saludar() corre al registrar
+// y al hacer clic no pasa nada */
+
+/*
+//Bien: pasa la función
+btn.addEventListener("click", saludar);
+btn.addEventListener("click", () => {
+  saludar("Ana");
+});*/
+
+
 {
   // TODO: function alternarTema() { ... }
   // TODO: function mostrarOcultar(id) { ... }
