@@ -385,17 +385,103 @@ btn.addEventListener("click", () => {
    JUEVES 26 · Eventos
    ==================================================================== */
 
+   const lista = document.getElementById("lista");
+   lista.addEventListener("click", (e) => {
+    const li = e.target.closest("li");
+    if(!li) return;
+    li.classList.toggle("activo");
+   });
+   lista.children[0].click(); // clic en "Uno"
+   const nuevo = document.createElement("li");
+   lista.append(nuevo);
+   nuevo.click(); // creado después
+   console.log(lista.querySelectorAll("activo").length);
+   // -> 3
+
+
 // 8. Predice antes de ejecutar (casos A a D de la diapositiva). Usa btn y lista.
 {
+  // A
+  let n = 0;
+  const sube = () => { n++; };
+  btn.addEventListener("click", sube());
+  btn.click(); btn.click();
+  console.log(n)
+  // Predicción: Imprime el número de clicks
+  // Resultado: Imprime 1 que es la cantidad de clicks
+
+  //B
+  let b = 0;
+  const subir = () => {b++;};
+  btn.addEventListener("click", subir);
+  btn.click(); btn.click();
+  console.log(b);
+  // Predecir: Imprime el número de clicks
+  // Resultado: Imprime 2 que es la cantidad de clicks
+
+  //C
+  lista .addEventListener("click", (e) => {
+    e.target.closest("li")
+    .classList.toggle("activo");
+  });
+  lista.children[1].click();
+  console.log(lista.querySelector(".activo"));
+  //Predecir: No se 
+  //Resultado: Imprime li.activo
+
+  // D
+  document.addEventListener("click",  () =>
+  console.log("documento"));
+  lista.addEventListener("clicks", () =>
+  console.log("lista"));
+  lista.children[0].click();
+  // Predecir: Imprime lista y el numero de clicks
+  // Resultado: Imprime documento
+
   // TODO: comprueba la trampa de los paréntesis y el burbujeo.
 }
 
 // 9. Taller: contador, tema y detalle (zona "Contador, tema y detalle").
 //    ids: menos, mas, num  |  tema  |  det, detalle
 //    - El contador no baja de 0 y el número entra con textContent.
+
+ let n = 0;
+
+  const numero = document.getElementById("num");
+  const botonMenos = document.getElementById("menos");
+  const botonMas = document.getElementById("mas");
+
+  botonMas.addEventListener("click", () => {
+    n += 1; 
+    numero.textContent = n;
+  });
+
+  botonMenos.addEventListener("click", () => {
+    if (n > 0) {
+      n -= 1;
+      numero.textContent = n;
+    }
+  });
+
 //    - El botón de tema alterna la clase "oscuro" en body (el CSS ya existe).
+          
+     
+  const botonTema = document.getElementById("tema");
+  botonTema.addEventListener("click", () => {
+    document.body.classList.toggle("oscuro");
+  });
+
 //    - El botón de detalle muestra u oculta el párrafo con hidden
 //      y cambia su propio texto entre "Mostrar" y "Ocultar".
+
+const botonDetalle = document.getElementById("det");
+  const detalle = document.getElementById("detalle");
+
+  botonDetalle.addEventListener("click", () => {
+    detalle.hidden = !detalle.hidden;
+    botonDetalle.textContent = detalle.hidden ? "Mostrar" : "Ocultar";
+  });
+
 {
   // TODO: let n = 0;
   // TODO: document.getElementById("mas").addEventListener("click", ...);
